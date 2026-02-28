@@ -1,45 +1,294 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<link rel="stylesheet" type="text/css"
-      href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
 <head>
 <meta charset="utf-8">
 <title>Liste des Vetements</title>
+<link rel="stylesheet" type="text/css"
+      href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+    }
+    body {
+        background: linear-gradient(145deg, #fff0f5 0%, #fce4ec 50%, #fff5f8 100%);
+        min-height: 100vh;
+    }
+    .container {
+        max-width: 1200px;
+        padding-top: 40px;
+    }
+    .page-title {
+        color: #880e4f;
+        font-weight: 700;
+        font-size: 28px;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        position: relative;
+        padding-bottom: 12px;
+    }
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #f48fb1, #f06292);
+        border-radius: 2px;
+    }
+    .card {
+        border-radius: 24px;
+        box-shadow:
+            0 20px 60px rgba(240,98,146,0.15),
+            0 4px 20px rgba(0,0,0,0.05);
+        border: none;
+        margin-bottom: 40px;
+        overflow: hidden;
+        background: white;
+    }
+    .card-header {
+        background: white;
+        padding: 22px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        border-bottom: 1px solid #fce4ec;
+    }
+    .btn-ajouter {
+        background: linear-gradient(135deg, #43a047, #2e7d32);
+        color: white;
+        border-radius: 12px;
+        padding: 10px 28px;
+        font-weight: 600;
+        font-size: 12px;
+        border: none;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 6px 18px rgba(46,125,50,0.35);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+    .btn-ajouter:hover {
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(46,125,50,0.4);
+    }
+    .table { margin: 0; }
+    .table thead tr {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    }
+    .table thead th {
+        color: #880e4f;
+        font-weight: 700;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border: none;
+        padding: 16px 22px;
+    }
+    .table tbody td {
+        vertical-align: middle;
+        color: #333;
+        font-size: 13px;
+        padding: 16px 22px;
+        border-color: #fce4ec;
+        font-weight: 400;
+    }
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+    .table tbody tr:hover {
+        background: linear-gradient(90deg, #fff0f5, #fff8fb);
+        transform: scale(1.002);
+        box-shadow: 0 4px 15px rgba(240,98,146,0.1);
+        position: relative;
+        z-index: 1;
+    }
+    .id-cell {
+        color: #f06292;
+        font-weight: 700;
+        font-size: 13px;
+    }
+    .nom-cell {
+        color: #222;
+        font-weight: 600;
+    }
+    .prix-cell {
+        color: #880e4f;
+        font-weight: 700;
+    }
+    .badge-collection {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+        color: #880e4f;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border: 1px solid #f48fb1;
+        white-space: nowrap;
+    }
+    .btn-modifier {
+        background: linear-gradient(135deg, #1e88e5, #1565c0);
+        color: white;
+        border-radius: 10px;
+        padding: 7px 18px;
+        border: none;
+        font-size: 10px;
+        font-weight: 700;
+        margin-right: 6px;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+        display: inline-block;
+    }
+    .btn-modifier:hover {
+        background: linear-gradient(135deg, #1565c0, #0d47a1);
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(21,101,192,0.4);
+    }
+    .btn-supprimer {
+        background: linear-gradient(135deg, #e53935, #b71c1c);
+        color: white;
+        border-radius: 10px;
+        padding: 7px 18px;
+        border: none;
+        font-size: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 12px rgba(183,28,28,0.3);
+        display: inline-block;
+    }
+    .btn-supprimer:hover {
+        background: linear-gradient(135deg, #b71c1c, #7f0000);
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(183,28,28,0.4);
+    }
+    .pagination-container {
+        padding: 20px 28px;
+        background: white;
+        border-top: 1px solid #fce4ec;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .pagination-label {
+        color: #f48fb1;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    .nav-pills .btn {
+        margin: 3px;
+        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #fce4ec;
+        color: #c2185b;
+        border: none;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 0;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 8px rgba(240,98,146,0.1);
+    }
+    .nav-pills .btn-primary {
+        background: linear-gradient(135deg, #f48fb1, #f06292);
+        color: white;
+        box-shadow: 0 4px 14px rgba(240,98,146,0.4);
+    }
+    .nav-pills .btn:hover {
+        background: linear-gradient(135deg, #f48fb1, #f06292);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(240,98,146,0.4);
+    }
+</style>
 </head>
 <body>
 <div th:replace="template"></div>
+
 <div class="container">
-<div class="card">
- <div class="card-header">
- Liste des Vetements
- </div>
- <div class="card-body">
- <table class="table table-striped">
- <tr>
- <th>ID</th><th>Nom Vetement</th><th>Prix</th>
- </tr>
- <tr th:each="v:${vetements.content}">
-   <td th:text="${v.idVetement}"></td>
-   <td th:text="${v.nomVetement}"></td>
-   <td th:text="${v.prixVetement}"></td>
-   <td>
-     <a class="btn btn-danger" onclick="return confirm('Etes-vous sûr ?')"
-        th:href="@{supprimerVetement(id=${v.idVetement}, page=${currentPage}, size=${size})}">
-       Supprimer
-     </a>
-   </td>
- </tr>
- </table>
- <ul class="nav nav-pills">
-   <li th:each="page,status:${pages}">
-     <a th:class="${status.index==currentPage?'btn btn-primary':'btn'}"
-        th:href="@{ListeVetements(page=${status.index}, size=${size})}"
-        th:text="${status.index}"></a>
-   </li>
- </ul>
- </div>
-</div>
+  <p class="page-title">Liste des Vetements</p>
+
+  <div class="card">
+    <div class="card-header">
+      <a th:href="@{showCreate}" class="btn-ajouter">+Nouveau Vetement</a>
+    </div>
+
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix (DT)</th>
+            <th>Date de Creation</th>
+            <th>Email</th>
+            <th>Collection</th>
+            <th >Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="v:${vetements.content}">
+            <td class="id-cell" th:text="${v.idVetement}"></td>
+            <td class="nom-cell" th:text="${v.nom}"></td>
+            <td class="prix-cell"><span th:text="${v.prix}"></span> DT</td>
+            <td th:text="${#dates.format(v.dateCreation, 'dd/MM/yyyy')}"></td>
+            <td th:text="${v.email}"></td>
+            <td>
+              <span class="badge-collection"
+                    th:text="${v.collection != null ? v.collection.nomCol : 'Aucune'}">
+              </span>
+            </td>
+            <td>
+              <a class="btn-modifier"
+                 th:href="@{modifierVetement(id=${v.idVetement})}">
+                Modifier
+              </a>
+              <a class="btn-supprimer"
+                 onclick="return confirm('Etes-vous sur de vouloir supprimer ce vetement ?')"
+                 th:href="@{supprimerVetement(id=${v.idVetement}, page=${currentPage}, size=${size})}">
+                Supprimer
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <span class="pagination-label">Pages</span>
+      <ul class="nav nav-pills mb-0">
+        <li th:each="page,status:${pages}">
+          <a th:class="${status.index==currentPage?'btn btn-primary':'btn'}"
+             th:href="@{listeVetement(page=${status.index}, size=${size})}"
+             th:text="${status.index + 1}"></a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
 </div>
 </body>
 </html>

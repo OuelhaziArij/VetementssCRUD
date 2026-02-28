@@ -2,11 +2,13 @@ package com.arij.vetements.service;
 
 import java.util.List;
 
+
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import com.arij.vetements.entities.Collection;
 import com.arij.vetements.entities.Vetement;
 import com.arij.vetements.repos.VetementRepository;
 
@@ -56,5 +58,44 @@ public class VetementServiceImp implements VetementService {
 		return  vetementRepository.findAll(PageRequest.of(page, size));
 				
 	}
+	
+	
+	@Override
+	public List<Vetement> findByNom(String nom){
+		return vetementRepository.findByNom(nom);
+	}
+	@Override
+	public List<Vetement> findByNomContains (String nom){
+		return vetementRepository.findByNomContains(nom);
+
+
+	}
+	@Override
+	public List<Vetement> findByNomPrix(String nom, Double prix){
+		return vetementRepository.findByNomPrix(nom,prix);
+	}
+	@Override
+	public List<Vetement> findByCollection(Collection collection){
+		return vetementRepository.findByCollection(collection);
+	}
+	@Override
+	public List<Vetement> findByCollectionIdCol(Long id){
+		return vetementRepository.findByCollectionIdCol(id);
+	}
+	@Override
+	public List<Vetement> findByOrderByNomAsc(){
+		return vetementRepository.findByOrderByNomAsc();
+
+	}
+	@Override
+	public List<Vetement> trierVetementsNomsPrix (){
+		return vetementRepository.trierVetementsNomPrix();
+
+		
+	}
+
+
+
+
 
 }
