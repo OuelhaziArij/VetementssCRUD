@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<link rel="stylesheet" type="text/css"
+href="/webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+<head>
+<meta charset="utf-8">
+<title>Modifier des Produits</title>
+</head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-5">
+<div class="card">
+ <div class="card-header">
+ Modifier des Produits
+ </div>
+ <div class="card-body">
+<form th:action="@{saveVetement}" method="post">
+<div class="form-group">
+<label class="control-label" hidden>ID Vetement :</label>
+ <input type="hidden" name="idVetement" class="form-control"
+th:value="${vetement.idVetement}" />
+</div>
+<div class="form-group">
+<label class="control-label">Nom Vetement :</label>
+<input type="text" name="nom" class="form-control" th:value="${vetement.nom}" />
+ <span th:errors= ${vetement.nom} class="text-danger"> </span>
+</div>
+<div class="form-group">
+<label class="control-label">Prix Produit :</label>
+ <input type="text" name="prix" class="form-control" th:value="${vetement.prix}" />
+<span th:errors=${vetement.prix} class="text-danger"> </span>
+</div>
+ <div class="form-group">
+<label class="control-label">Email :</label>
+<input type="email" name="email" class="form-control"  th:value="${vetement.email}" />
+<span th:errors= ${vetement.email} class="text-danger"> </span>
+ </div>
+<div class="form-group">
+<label class="control-label">date création :</label>
+<input type="date" name="dateCreation" class="form-control"
+th:value="${vetement.dateCreation}"/>
+<span th:errors=${vetement.dateCreation} class="text-danger"> </span>
+</div>
+<div>
+<button type="submit" class="btn btn-primary">Valider</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</body>
+</html>

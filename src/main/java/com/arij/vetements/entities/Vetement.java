@@ -1,19 +1,43 @@
 package com.arij.vetements.entities;
 import java.util.Date;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
+
 
 @Entity
 public class Vetement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idVetement;
+    
+    @NotNull
+    @Size (min = 4,max = 15)
     private String nom;
+    
+    @NotNull
+    @Min(value = 10)
+    @Max(value = 10000)
     private Double prix;
+    
+    @NotNull
     private String email;
+  
+    @Temporal(TemporalType.DATE)
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @PastOrPresent
     private Date dateCreation;
 
     @ManyToOne
@@ -30,16 +54,6 @@ public class Vetement {
         this.dateCreation = dateCreation;
     }
 
-
-    public Vetement(String nom, Double prix, String email, Date dateCreation, Long idCol) {
-        this.nom = nom;
-        this.prix = prix;
-        this.email = email;
-        this.dateCreation = dateCreation;
-        this.collection = new Collection();
-        this.collection.setIdCol(idCol);
-    }
-    
     
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
@@ -63,6 +77,6 @@ public class Vetement {
     public String toString() {
         return "Vetement [idVetement=" + idVetement + ", nom=" + nom + ", prix=" + prix + 
                ", email=" + email + ", dateCreation=" + dateCreation + 
-               ", collection=" + (collection != null ? collection.getIdCol() : "null") + "]";
+                "]";
     }
 }

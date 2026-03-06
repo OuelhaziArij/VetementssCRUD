@@ -25,12 +25,4 @@ public class Collection {
     @OneToMany(mappedBy = "collection")
     private List<Vetement> vetements;
 
-    public Long getIdCol() { return idCol; }
-    public void setIdCol(Long idCol) { this.idCol = idCol; }
-
-    public String getNomCol() { return nomCol; }
-    public void setNomCol(String nomCol) { this.nomCol = nomCol; }
-
-    public String getDescriptionCol() { return descriptionCol; }
-    public void setDescriptionCol(String descriptionCol) { this.descriptionCol = descriptionCol; }
 }

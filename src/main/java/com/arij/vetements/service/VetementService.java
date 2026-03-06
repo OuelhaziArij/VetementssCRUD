@@ -24,5 +24,8 @@ public interface VetementService {
 	List<Vetement> findByCollectionIdCol(Long id);
 	List<Vetement> findByOrderByNomAsc();
 	List<Vetement> trierVetementsNomsPrix ();
+	
+	List<Collection> getAllCollections();
+
 
 }

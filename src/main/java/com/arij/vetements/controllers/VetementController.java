@@ -7,11 +7,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.arij.vetements.entities.Collection;
 import com.arij.vetements.entities.Vetement;
 import com.arij.vetements.service.VetementService;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class VetementController {
@@ -33,24 +38,42 @@ public class VetementController {
     }
 
     @RequestMapping("/showCreate")
-    public String showCreate()
-    {
-        return "createVetement";
+    public String showCreate(ModelMap modelMap)
+    {	
+    	List<Collection> cols=vetementService.getAllCollections();
+    	modelMap.addAttribute("vetement", new Vetement());
+    	modelMap.addAttribute("mode", "new");
+    	modelMap.addAttribute("collections", cols);
+
+        return "formVetement";
     }
 
     @RequestMapping("/saveVetement")
-    public String saveVetement(@ModelAttribute("vetement") Vetement vetement,
-            @RequestParam("dateCreation") String date,
-            ModelMap modelMap) throws ParseException
-    {
-        SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-        Date dateCreation = dateformat.parse(String.valueOf(date));
-        vetement.setDateCreation(dateCreation);
-        Vetement saveVetement = vetementService.saveVetement(vetement);
-        String msg = "Vetement enregistre avec Id " + saveVetement.getIdVetement();
-        modelMap.addAttribute("msg", msg);
-        return "createVetement";
-    }
+    public String saveVetement(@Valid Vetement vetement,
+    		 BindingResult bindingResult,
+    		 @RequestParam (name="page",defaultValue = "0") int page,
+    		 @RequestParam (name="size",defaultValue = "2") int size)
+
+    		{
+    	
+	    	int currentPage;
+	    	boolean isNew = false;
+	    	if (bindingResult.hasErrors()) return "formVetement";
+	    	
+	    	if (vetement.getIdVetement()==null) //ajout
+	    		isNew=true;
+
+    		vetementService.saveVetement(vetement);
+    		if(isNew) {
+    			Page<Vetement> vets = vetementService.getAllVetementsParPage(page, size);
+    			currentPage = vets.getTotalPages()-1;
+
+    		}
+    		else 
+    			currentPage=page;
+    		return "redirect:/listeVetement?page=" + currentPage + "&size=" + size;
+    		}
+
 
     @RequestMapping("/supprimerVetement")
     public String supprimerVetement(@RequestParam("id") Long id,
@@ -78,11 +101,18 @@ public class VetementController {
 
     @RequestMapping("/modifierVetement")
     public String editerVetement(@RequestParam("id") Long id,
-            ModelMap modelMap)
+            ModelMap modelMap,
+    @RequestParam(name="page", defaultValue="0") int page,
+    @RequestParam(name="size", defaultValue="2") int size)
     {
+    	List<Collection> cols=vetementService.getAllCollections();
         Vetement v = vetementService.getVetement(id);
         modelMap.addAttribute("vetement", v);
-        return "editerVetement";
+        modelMap.addAttribute("mode", "edit");
+        modelMap.addAttribute("collections", cols);
+        modelMap.addAttribute("page", page);  
+        modelMap.addAttribute("size", size);
+        return "formVetement";
     }
 
     @RequestMapping("/updateVetement")

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta charset="utf-8">
+<title>Formulaire Vetement</title>
+<link rel="stylesheet" type="text/css"
+      href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+</head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-5">
+  <div class="card">
+    <div class="card-header" th:if="${mode=='new'}">Ajout des Vetements</div>
+    <div class="card-header" th:if="${mode=='edit'}">Modification des Vetements</div>
+    <div class="card-body">
+      <form th:action="@{saveVetement}" method="post" th:object="${vetement}">
+
+        <!-- Champs cachés pour pagination -->
+        <input type="hidden" name="page" th:value="${page}" />
+        <input type="hidden" name="size" th:value="${size}" />
+
+        <!-- ID caché -->
+        <input type="hidden" name="idVetement" th:value="*{idVetement}" />
+
+        <!-- Nom -->
+        <div class="form-group">
+          <label class="control-label">Nom Vetement :</label>
+          <input type="text" name="nom" class="form-control" th:value="*{nom}" />
+          <span th:errors="*{nom}" class="text-danger"></span>
+        </div>
+
+        <!-- Prix -->
+        <div class="form-group">
+          <label class="control-label">Prix Vetement :</label>
+          <input type="text" name="prix" class="form-control" th:value="*{prix}" />
+          <span th:errors="*{prix}" class="text-danger"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="control-label">Email :</label>
+          <input type="email" name="email" class="form-control" th:value="*{email}" />
+          <span th:errors="*{email}" class="text-danger"></span>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+          <label class="control-label">Date de création :</label>
+          <input type="date" name="dateCreation" class="form-control" th:value="*{dateCreation}" />
+          <span th:errors="*{dateCreation}" class="text-danger"></span>
+        </div>
+
+        <!-- Collection (mode edit avec collection existante) -->
+        <div class="form-group">
+          <label class="control-label">Collection :</label>
+          <select name="collection" class="form-control"
+                  th:if="${!#strings.isEmpty(vetement.collection)}">
+            <option th:each="c : ${collections}"
+                    th:value="${c.idCol}"
+                    th:text="${c.nomCol}"
+                    th:selected="${c.idCol == vetement.collection.idCol}">
+            </option>
+          </select>
+
+          <!-- Collection (mode new ou vetement sans collection) -->
+          <select name="collection" class="form-control"
+                  th:if="${#strings.isEmpty(vetement.collection)}">
+            <option th:each="c : ${collections}"
+                    th:value="${c.idCol}"
+                    th:text="${c.nomCol}">
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

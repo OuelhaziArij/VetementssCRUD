@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import com.arij.vetements.entities.Collection;
 import com.arij.vetements.entities.Vetement;
+import com.arij.vetements.repos.CollectionRepository;
 import com.arij.vetements.repos.VetementRepository;
 
 
@@ -92,6 +93,15 @@ public class VetementServiceImp implements VetementService {
 		return vetementRepository.trierVetementsNomPrix();
 
 		
+	}
+	
+	@Autowired
+	CollectionRepository collectionRepository;
+	
+	@Override
+	public List<Collection> getAllCollections() {
+		// TODO Auto-generated method stub
+		return collectionRepository.findAll();
 	}
 
 

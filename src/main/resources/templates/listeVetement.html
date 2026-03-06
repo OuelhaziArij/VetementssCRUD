@@ -245,7 +245,7 @@
             <th>Prix (DT)</th>
             <th>Date de Creation</th>
             <th>Email</th>
-            <th>Collection</th>
+			<th>Collection</th>
             <th >Actions</th>
           </tr>
         </thead>
@@ -254,18 +254,19 @@
             <td class="id-cell" th:text="${v.idVetement}"></td>
             <td class="nom-cell" th:text="${v.nom}"></td>
             <td class="prix-cell"><span th:text="${v.prix}"></span> DT</td>
-            <td th:text="${#dates.format(v.dateCreation, 'dd/MM/yyyy')}"></td>
+            <td th:text="${v.dateCreation}"></td>
             <td th:text="${v.email}"></td>
             <td>
               <span class="badge-collection"
                     th:text="${v.collection != null ? v.collection.nomCol : 'Aucune'}">
               </span>
             </td>
-            <td>
-              <a class="btn-modifier"
-                 th:href="@{modifierVetement(id=${v.idVetement})}">
+			<td style="white-space: nowrap;">
+              <a class="btn btn-success" style="border-radius: 10px;"
+                 th:href="@{modifierVetement(id=${v.idVetement}, page=${currentPage},size=${size})}">
                 Modifier
               </a>
+			  
               <a class="btn-supprimer"
                  onclick="return confirm('Etes-vous sur de vouloir supprimer ce vetement ?')"
                  th:href="@{supprimerVetement(id=${v.idVetement}, page=${currentPage}, size=${size})}">

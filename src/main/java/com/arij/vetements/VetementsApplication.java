@@ -18,8 +18,8 @@ public class VetementsApplication implements CommandLineRunner{
 	public void run(String... args) throws Exception {
 		
 
-		vetementService.saveVetement(new Vetement("Pantalon", 55.0, "pantalon456@fashionstore.tn", new Date(), 2L));
-		vetementService.saveVetement(new Vetement("Manteau", 120.0, "manteau303@styleplus.tn", new Date(), 6L));
-		vetementService.saveVetement(new Vetement("Short", 35.0, "short404@shopmode.tn", new Date(), 7L));
+		//vetementService.saveVetement(new Vetement("Pantalon", 55.0, "pantalon456@fashionstore.tn", new Date()));
+		//vetementService.saveVetement(new Vetement("Manteau", 120.0, "manteau303@styleplus.tn", new Date()));
+		//vetementService.saveVetement(new Vetement("Short", 35.0, "short404@shopmode.tn", new Date()));
 	}
 }

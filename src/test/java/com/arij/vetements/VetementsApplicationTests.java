@@ -26,13 +26,13 @@ class VetementsApplicationTests {
 
     @Test
     public void testFindVetement() {
-        Vetement v = vetementRepository.findById(9L).get();
+        Vetement v = vetementRepository.findById(13L).get();
         System.out.println(v);
     }
 
     @Test
     public void testUpdateVetement() {
-        Vetement v = vetementRepository.findById(9L).get();
+        Vetement v = vetementRepository.findById(13L).get();
         v.setPrix(50.0);
         vetementRepository.save(v);
     }
@@ -43,7 +43,7 @@ class VetementsApplicationTests {
     }
 
     @Test
-    public void testListerTousProduits() {
+    public void testListerTousVetements() {
         List<Vetement> vets = vetementRepository.findAll();
         for (Vetement v : vets) {
             System.out.println(v);
@@ -71,7 +71,7 @@ class VetementsApplicationTests {
 
     @Test
     public void testFindVetementByNomContains() {
-        List<Vetement> vets = vetementRepository.findByNomContains("i");
+        List<Vetement> vets = vetementRepository.findByNomContains("o");
         for (Vetement v : vets) {
             System.out.println(v);
         }
@@ -88,7 +88,7 @@ class VetementsApplicationTests {
     @Test
     public void testfindByCollection() {
         Collection col = new Collection();
-        col.setIdCol(1L);
+        col.setIdCol(2L);
         List<Vetement> vets = vetementRepository.findByCollection(col);
         for (Vetement v : vets) {
             System.out.println(v);
